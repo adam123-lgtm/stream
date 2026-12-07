@@ -1,0 +1,245 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080b12;
+    color: white;
+    touch-action: none;
+}
+
+#game {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* HUD */
+
+#hud {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.stat {
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid #3c5364;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Crosshair */
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Start screen */
+
+#startScreen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    background: linear-gradient(
+        135deg,
+        rgba(4, 12, 25, 0.97),
+        rgba(0, 35, 55, 0.96)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+    padding: 20px;
+}
+
+#startScreen h1 {
+    font-size: clamp(30px, 6vw, 65px);
+    color: #00e5ff;
+    text-shadow: 0 0 25px #00bcd4;
+}
+
+#startScreen p {
+    color: #c6d5df;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    background: #00c8df;
+    color: #00141b;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #69efff;
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Computer panel */
+
+.panel {
+    position: absolute;
+    z-index: 8;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(90%, 420px);
+    padding: 28px;
+
+    background: rgba(7, 15, 28, 0.97);
+    border: 1px solid #00d9ff;
+    border-radius: 18px;
+
+    text-align: center;
+    box-shadow: 0 0 35px rgba(0, 217, 255, 0.15);
+}
+
+.panel h2 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    margin: 14px 0;
+}
+
+.panel button {
+    margin: 8px 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile controls */
+
+#mobileControls {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+}
+
+#joystick {
+    position: absolute;
+    bottom: 30px;
+    left: 25px;
+
+    width: 120px;
+    height: 120px;
+
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#stick {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    left: 34px;
+    top: 34px;
+
+    border-radius: 50%;
+    background: #00c8df;
+    box-shadow: 0 0 15px #00c8df;
+}
+
+.mobile-buttons {
+    position: absolute;
+    bottom: 45px;
+    right: 25px;
+    pointer-events: auto;
+}
+
+.mobile-buttons button {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+/* Messages */
+
+#message {
+    position: absolute;
+    z-index: 9;
+    bottom: 23%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.85);
+
+    display: none;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (pointer: coarse) {
+    #mobileControls {
+        display: block;
+    }
+
+    .help {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    #hud {
+        top: 8px;
+        right: 8px;
+        gap: 5px;
+    }
+
+    .stat {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
